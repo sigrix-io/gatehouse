@@ -500,6 +500,22 @@ suite('the level of a result\'s headings, beneath the title', () => {
     }
   });
 
+  it('reads a level that is not 1 to 6 as the default, with a result on the page', async () => {
+    for (const bad of [0, 7, -1, 2.5, '', 'h2', '2.5', null, NaN, {}, [], [2], 2n, true, Symbol('2'), Object.create(null)]) {
+      const page = await drawn({ titleLevel: bad });
+      expect(page.title, typeof bad).toBe(1);
+      expect(page.levels, typeof bad).toEqual(TABLE[1]);
+    }
+  });
+
+  it('reads numeric text as its number, with a result on the page', async () => {
+    for (const [text, level] of [['2', 2], [' 3 ', 3]]) {
+      const page = await drawn({ titleLevel: text });
+      expect(page.title).toBe(level);
+      expect(page.levels).toEqual(TABLE[level]);
+    }
+  });
+
   for (const level of [1, 2, 3, 4, 5, 6]) {
     it('starts one below a title at level ' + level + ' and keeps the order beneath it', async () => {
       const page = await drawn({ titleLevel: level });

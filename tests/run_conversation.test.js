@@ -309,6 +309,37 @@ suite('a conversation', () => {
     expect(container.querySelector('.run-turn-brief').textContent).toBe('<img src=x onerror=alert(1)>');
   });
 
+  it("draws a turn's headings beneath the title, at each title level, and again after render()", async () => {
+    const composition = { version: 'sigrix_ui/0.1', template: 'form-to-result', output: { mode: 'markdown' } };
+    const answer = ['# one', '## two', '### three', '#### four', '##### five', '###### six'].join('\n\n');
+    // title level (undefined: none given) -> drawn level of #, ## ... ######
+    const rows = [
+      [undefined, 1, [2, 3, 4, 4, 4, 4]],
+      [1, 1, [2, 3, 4, 4, 4, 4]],
+      [2, 2, [3, 4, 5, 5, 5, 5]],
+      [3, 3, [4, 5, 6, 6, 6, 6]],
+      [4, 4, [5, 6, 6, 6, 6, 6]],
+      [5, 5, [6, 6, 6, 6, 6, 6]],
+      [6, 6, [6, 6, 6, 6, 6, 6]],
+    ];
+    for (const [titleLevel, title, levels] of rows) {
+      document.body.innerHTML = '';
+      const { container, renderer } = await mount({
+        answers: [answer],
+        options: { conversation: true, composition, titleLevel },
+      });
+      await send(container, renderer, 'a brief');
+      const drawn = () => ({
+        title: Number(container.querySelector('.run-title').tagName.slice(1)),
+        levels: Array.from(container.querySelectorAll('.run-turn-answer .run-md-heading')).map(h => Number(h.tagName.slice(1))),
+      });
+      expect(drawn(), 'title level ' + titleLevel).toEqual({ title, levels });
+      // The page drawn again from its turns reads the same.
+      renderer.render();
+      expect(drawn(), 'after render(), title level ' + titleLevel).toEqual({ title, levels });
+    }
+  });
+
   it("keeps a turn's own download when the next run clears the result panel's", async () => {
     const composition = { version: 'sigrix_ui/0.1', template: 'form-to-result', output: { mode: 'file' } };
     const { container, renderer } = await mount({
