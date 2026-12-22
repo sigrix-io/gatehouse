@@ -5,6 +5,14 @@ follows [VERSIONING.md](VERSIONING.md), which is worth reading before pinning.
 
 ## [Unreleased]
 
+### Added
+
+- `local/`, a page a person opens on their own computer to run the agent on it:
+  an address, the run page of whatever runner answers there, and, when nothing
+  does, the `--allow-origin` flag that settles it. It is a host of the package
+  and not a part of it, so nothing in `src/`, in the exports or in the npm
+  tarball changes. See *On your own computer* in the README.
+
 ## [0.5.1] — 2026-11-22
 
 ### Fixed

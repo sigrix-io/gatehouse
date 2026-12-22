@@ -59,6 +59,24 @@ Each script is an IIFE that adds to one global, `window.Gatehouse`. `window.Sigr
 
 A page of apps loads `host_blocks.js`, alone or after the four; see [Host blocks](#host-blocks). A page showing a playbook loads `playbook_contents.js`, alone or beside the others; see [A playbook's contents](#a-playbooks-contents).
 
+## On your own computer
+
+`local/` is a finished page around the run page, for one person with a runner on their own computer: an address, a Connect button, and what to do when nothing answers. It is a host like any other, so it is not in the npm package. Clone or download this repository, and in its folder run:
+
+```sh
+python3 -m http.server 5173 --bind 127.0.0.1
+```
+
+Start the runner with that page allowed. In a bundle bought on Sigrix, with its virtual environment active, that is:
+
+```sh
+python -m sigrix_runtime.postern --allow-origin http://127.0.0.1:5173
+```
+
+Then open <http://127.0.0.1:5173/local/>. In a `docker run` command, `--allow-origin http://127.0.0.1:5173` goes after the image's name.
+
+Opening `local/index.html` as a file does not work, and says so: a file has no origin, and a runner that allowed one would be allowing every file on the computer. The page asks the runner and nobody else, keeps the last address in the browser and nothing you type into a run, and has no field for a key: those stay in the runner's own `.env`.
+
 ## The rules that are easy to erode
 
 Each is held by a test rather than by memory (`tests/contract.test.js` and the suites beside it).
