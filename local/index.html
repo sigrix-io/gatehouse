@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Nothing but this repository's own files and the runner: no font, no icon, no script from anywhere else. -->
+  <link rel="icon" href="data:,">
+  <title>Gatehouse</title>
+  <link rel="stylesheet" href="../src/gatehouse.css">
+  <link rel="stylesheet" href="local_page.css">
+</head>
+<body class="gh-local">
+  <main id="page"></main>
+  <script src="../src/postern_client.js"></script>
+  <script src="../src/run_view_model.js"></script>
+  <script src="../src/refusal_copy.js"></script>
+  <script src="../src/run_renderer.js"></script>
+  <script src="local_page.js"></script>
+  <script>
+    const dark = window.matchMedia('(prefers-color-scheme: dark)');
+    const dress = () => { document.documentElement.dataset.theme = dark.matches ? 'dark' : 'light'; };
+    dark.addEventListener('change', dress);
+    dress();
+    new GatehouseLocal.LocalPage(document.getElementById('page')).open();
+  </script>
+</body>
+</html>

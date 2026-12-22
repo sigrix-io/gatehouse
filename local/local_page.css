@@ -1,0 +1,33 @@
+/* The page around the run page: the address bar, and what is said when no
+ * runner answers. Colours are gatehouse.css's own custom properties, which it
+ * sets on `.gh-block`, so every block here carries that class too. */
+body.gh-local {
+  margin: 0; background: #FFFFFF; color: #0E1320;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.5;
+}
+[data-theme="dark"] body.gh-local { background: #0F1218; color: #E7EAF0; }
+.gh-local > main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 48px; }
+.gh-local-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--run-line); }
+.gh-local-label { font-size: 12.5px; color: var(--run-text-2); }
+.gh-local-address {
+  flex: 0 1 300px; min-width: 0; min-height: 38px; padding: 0 11px; border-radius: 9px; font-family: var(--run-mono); font-size: 13px;
+  background: var(--run-surface-2); color: var(--run-text); border: 1px solid var(--run-line);
+}
+.gh-local-address:focus { outline: 2px solid var(--run-brand); outline-offset: -1px; }
+.gh-local-address.is-invalid { border-color: var(--run-danger); }
+.gh-local-connect {
+  min-height: 38px; padding: 0 16px; border-radius: 9px; border: 1px solid var(--run-line); cursor: pointer;
+  background: var(--run-surface); color: var(--run-text); font: inherit; font-size: 13px; font-weight: 600;
+}
+.gh-local-connect:hover { border-color: var(--run-brand); }
+.gh-local-connect:focus-visible { outline: 2px solid var(--run-brand); outline-offset: 2px; }
+.gh-local-status { min-width: 0; }
+.gh-local-status:not(:empty) { margin-bottom: 20px; }
+.gh-local-title { font-size: 19px; font-weight: 650; letter-spacing: -0.01em; margin: 0 0 8px; overflow-wrap: anywhere; }
+.gh-local-text { font-size: 14px; color: var(--run-text-2); margin: 0 0 10px; max-width: 72ch; overflow-wrap: anywhere; }
+.gh-local-command {
+  display: block; width: fit-content; max-width: 100%; margin: 0 0 12px; padding: 11px 13px; border-radius: 9px;
+  font-family: var(--run-mono); font-size: 13px; overflow-wrap: anywhere; user-select: all;
+  background: var(--run-surface-2); color: var(--run-text); border: 1px solid var(--run-line);
+}
+.gh-local-run { min-width: 0; }
